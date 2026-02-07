@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day Special Gift</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffcfe0, #ffb3c6, #ff8fab);
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            animation: float 8s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 8px solid white;
+        }
+
+        /* Rose border effect */
+        .container::before {
+            content: "🌹🌹🌹🌹🌹🌹🌹🌹";
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            font-size: 20px;
+            letter-spacing: 15px;
+            opacity: 0.3;
+        }
+
+        .page {
+            display: none;
+            padding: 20px 0;
+        }
+
+        /* Page-specific styling */
+        #page1 {
+            color: #d63384;
+        }
+
+        #page2 {
+            background-color: #fff0f5;
+            border-radius: 20px;
+            padding: 25px 15px;
+            box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.1);
+        }
+
+        #page3 {
+            background: linear-gradient(to bottom, #ffe6f2, #ffcfe0);
+            border-radius: 20px;
+            padding: 25px 15px;
+        }
+
+        #page4 {
+            background: linear-gradient(to bottom, #f2f2f2, #e6e6e6);
+            border-radius: 20px;
+            padding: 25px 15px;
+        }
+
+        /* Typography */
+        h1 {
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-size: 2.2rem;
+            line-height: 1.3;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        #page1 h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #ff3366, #ff6699);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            min-width: 160px;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        button:hover::after {
+            transform: translateX(0);
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, #ff3366, #ff6699);
+            color: white;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fab);
+            color: white;
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fab);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Video styling */
+        video {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border: 5px solid white;
+        }
+
+        /* Rose animation */
+        .rose {
+            font-size: 3rem;
+            display: inline-block;
+            margin: 0 5px;
+            animation: roseWiggle 3s infinite;
+        }
+
+        @keyframes roseWiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Page animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                max-width: 95%;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            #page1 h1 {
+                font-size: 2.2rem;
+            }
+            
+            button {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+                min-width: 140px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Page 1: Rose Day Greeting -->
+        <div id="page1" class="page">
+            <div class="rose">🌹</div>
+            <h1>Happy Rose Day!</h1>
+            <div class="rose">🌹</div>
+            <p>Wishing you a day filled with love, joy, and beautiful moments.</p>
+            <button class="btn-next" onclick="showPage('page2')">
+                <i class="fas fa-arrow-right"></i> Next
+            </button>
+        </div>
+
+        <!-- Page 2: Question -->
+        <div id="page2" class="page">
+            <h1>Do you have girlfriend?</h1>
+            <p></p>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="showPage('page3')">
+                    <i class="fas fa-heart"></i> Yes,
+                </button>
+                <button class="btn-no" onclick="showPage('page4')">
+                    <i class="fas fa-smile"></i> No,
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 3: Yes response -->
+        <div id="page3" class="page">
+            <h1>👇🏻ତୋର କଥା କହୁଚେ।। 🫵🏻।।</h1>
+            <p></p>
+            <video id="yesVideo" controls>
+                <source src="yes.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="btn-container" style="margin-top: 25px;">
+                <button class="btn-next" onclick="showPage('page1')">
+                    <i class="fas fa-redo"></i> Start again
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 4: No response -->
+        <div id="page4" class="page">
+            <h1>👇🏻ତୋତେ  କହୁଚେ।। 🫵🏻।।😂</h1>
+            <p></p>
+            <video id="noVideo" controls>
+                <source src="no.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="btn-container" style="margin-top: 25px;">
+                <button class="btn-next" onclick="showPage('page1')">
+                    <i class="fas fa-redo"></i> Start Over
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                // Random properties
+                const size = Math.random() * 20 + 10;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 10;
+                
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${left}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(heart);
+            }
+        }
+
+        function showPage(pageId) {
+            // Hide all pages
+            let pages = document.getElementsByClassName("page");
+            for (let i = 0; i < pages.length; i++) {
+                pages[i].style.display = "none";
+            }
+
+            // Show selected page with animation
+            const selectedPage = document.getElementById(pageId);
+            selectedPage.style.display = "block";
+            selectedPage.style.animation = "fadeIn 0.6s ease-out";
+
+            // Stop and reset videos
+            let yesV = document.getElementById("yesVideo");
+            let noV = document.getElementById("noVideo");
+
+            if (yesV) {
+                yesV.pause();
+                yesV.currentTime = 0;
+            }
+
+            if (noV) {
+                noV.pause();
+                noV.currentTime = 0;
+            }
+
+            // Play video according to page
+            if (pageId === "page3" && yesV) {
+                // Small delay to allow animation to complete
+                setTimeout(() => {
+                    yesV.play().catch(e => console.log("Video autoplay prevented:", e));
+                }, 300);
+            }
+
+            if (pageId === "page4" && noV) {
+                setTimeout(() => {
+                    noV.play().catch(e => console.log("Video autoplay prevented:", e));
+                }, 300);
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            createHearts();
+            showPage('page1');
+        };
+    </script>
+</body>
+</html>
